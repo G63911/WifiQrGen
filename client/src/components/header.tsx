@@ -1,15 +1,30 @@
 import { useState } from "react";
-import { Menu, X, Wifi } from "lucide-react";
+import { Menu, X, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "wouter";
 import logoPath from "@assets/20250827_1547_High-Tech WiFi Logo_simple_compose_01k3n7vdvwfygaf8dmcghyv5bk_1756280987233.png";
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [location, setLocation] = useLocation();
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // If not on home page, navigate to home first
+    if (location !== '/') {
+      setLocation('/', { replace: false });
+      // Wait for navigation to complete, then scroll
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    } else {
+      // On home page, just scroll
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
     setIsMobileMenuOpen(false);
   };
@@ -18,7 +33,7 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+          <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity" data-testid="link-home">
             <div className="w-12 h-12 relative">
               <img
                 src={logoPath}
@@ -33,9 +48,17 @@ export function Header() {
               </h1>
               <p className="text-sm text-muted-foreground">Secure QR Code Creation</p>
             </div>
-          </div>
+          </Link>
 
           <nav className="hidden md:flex items-center space-x-6">
+            <Link 
+              href="/"
+              className="flex items-center space-x-1 text-muted-foreground hover:text-primary transition-colors"
+              data-testid="nav-home"
+            >
+              <Home size={16} />
+              <span>Home</span>
+            </Link>
             <button
               onClick={() => scrollToSection('features')}
               className="text-muted-foreground hover:text-primary transition-colors"
@@ -74,6 +97,15 @@ export function Header() {
         {isMobileMenuOpen && (
           <div className="md:hidden mt-4 pt-4 border-t border-border">
             <nav className="flex flex-col space-y-4">
+              <Link 
+                href="/"
+                className="flex items-center space-x-2 text-left text-muted-foreground hover:text-primary transition-colors"
+                data-testid="nav-mobile-home"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <Home size={16} />
+                <span>Home</span>
+              </Link>
               <button
                 onClick={() => scrollToSection('features')}
                 className="text-left text-muted-foreground hover:text-primary transition-colors"
