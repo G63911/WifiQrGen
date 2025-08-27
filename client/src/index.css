@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(220, 35%, 8%);
+  --foreground: hsl(210, 40%, 90%);
+  --card: hsl(220, 30%, 12%);
+  --card-foreground: hsl(210, 40%, 90%);
+  --popover: hsl(220, 35%, 8%);
+  --popover-foreground: hsl(210, 40%, 90%);
+  --primary: hsl(195, 100%, 50%);
+  --primary-foreground: hsl(220, 35%, 8%);
+  --secondary: hsl(215, 84%, 60%);
+  --secondary-foreground: hsl(210, 40%, 90%);
+  --muted: hsl(220, 25%, 20%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --accent: hsl(190, 95%, 55%);
+  --accent-foreground: hsl(220, 35%, 8%);
+  --destructive: hsl(356, 91%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(215, 28%, 25%);
+  --input: hsl(220, 25%, 20%);
+  --ring: hsl(195, 100%, 50%);
+  --chart-1: hsl(195, 100%, 50%);
+  --chart-2: hsl(160, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 79%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(220, 30%, 12%);
+  --sidebar-foreground: hsl(210, 40%, 90%);
+  --sidebar-primary: hsl(195, 100%, 50%);
+  --sidebar-primary-foreground: hsl(220, 35%, 8%);
+  --sidebar-accent: hsl(190, 95%, 55%);
+  --sidebar-accent-foreground: hsl(220, 35%, 8%);
+  --sidebar-border: hsl(215, 28%, 25%);
+  --sidebar-ring: hsl(195, 100%, 50%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(195 100% 50% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(195 100% 50% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(195 100% 50% / 0.00), 0px 1px 2px -1px hsl(195 100% 50% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(195 100% 50% / 0.00), 0px 1px 2px -1px hsl(195 100% 50% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(195 100% 50% / 0.00), 0px 2px 4px -1px hsl(195 100% 50% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(195 100% 50% / 0.00), 0px 4px 6px -1px hsl(195 100% 50% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(195 100% 50% / 0.00), 0px 8px 10px -1px hsl(195 100% 50% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(195 100% 50% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 5px hsl(195 100% 50% / 0.5); }
+  100% { box-shadow: 0 0 20px hsl(195 100% 50% / 0.8), 0 0 30px hsl(195 100% 50% / 0.4); }
+}
+
+@keyframes circuit-flow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .circuit-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(195 100% 50% / 0.1) 2px, transparent 2px),
+      radial-gradient(circle at 75% 75%, hsl(215 84% 60% / 0.1) 2px, transparent 2px);
+    background-size: 20px 20px;
+  }
+
+  .glow-border {
+    position: relative;
+    background: linear-gradient(135deg, hsl(220 30% 12%), hsl(220 25% 15%));
+    border: 1px solid hsl(215 28% 25%);
+  }
+
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(45deg, transparent, hsl(195 100% 50% / 0.3), transparent);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+
+  .tech-input {
+    background: hsl(220 25% 18%);
+    border: 1px solid hsl(215 28% 25%);
+    transition: all 0.3s ease;
+  }
+
+  .tech-input:focus {
+    background: hsl(220 25% 20%);
+    border-color: hsl(195 100% 50%);
+    box-shadow: 0 0 0 3px hsl(195 100% 50% / 0.1);
+  }
+
+  .qr-preview {
+    background: radial-gradient(circle at center, hsl(220 30% 95%), hsl(220 30% 90%));
+    border: 2px dashed hsl(215 28% 40%);
+  }
+
+  .tech-button {
+    background: linear-gradient(135deg, hsl(195 100% 50%), hsl(215 84% 60%));
+    position: relative;
+    overflow: hidden;
+    color: hsl(220 35% 8%);
+  }
+
+  .tech-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .tech-button:hover::before {
+    left: 100%;
+  }
+
+  .tech-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-circuit-flow {
+    animation: circuit-flow 3s linear infinite;
+  }
+}
