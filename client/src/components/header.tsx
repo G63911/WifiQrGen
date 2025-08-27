@@ -73,6 +73,13 @@ export function Header() {
             >
               How It Works
             </button>
+            <button
+              onClick={() => scrollToSection('support')}
+              className="text-muted-foreground hover:text-primary transition-colors"
+              data-testid="nav-support"
+            >
+              Support
+            </button>
           </nav>
 
           <Button
@@ -112,6 +119,13 @@ export function Header() {
                 data-testid="nav-mobile-how-it-works"
               >
                 How It Works
+              </button>
+              <button
+                onClick={() => scrollToSection('support')}
+                className="text-left text-muted-foreground hover:text-primary transition-colors"
+                data-testid="nav-mobile-support"
+              >
+                Support
               </button>
             </nav>
           </div>
