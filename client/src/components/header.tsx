@@ -29,11 +29,21 @@ export function Header() {
     setIsMobileMenuOpen(false);
   };
 
+  const handleHomeClick = () => {
+    // Always navigate to home and scroll to top
+    setLocation('/', { replace: false });
+    // Scroll to top of page
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 100);
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity" data-testid="link-home">
+          <button onClick={handleHomeClick} className="flex items-center space-x-3 hover:opacity-80 transition-opacity" data-testid="link-home">
             <div className="w-12 h-12 relative">
               <img
                 src={logoPath}
@@ -48,17 +58,17 @@ export function Header() {
               </h1>
               <p className="text-sm text-muted-foreground">Secure QR Code Creation</p>
             </div>
-          </Link>
+          </button>
 
           <nav className="hidden md:flex items-center space-x-6">
-            <Link 
-              href="/"
+            <button 
+              onClick={handleHomeClick}
               className="flex items-center space-x-1 text-muted-foreground hover:text-primary transition-colors"
               data-testid="nav-home"
             >
               <Home size={16} />
               <span>Home</span>
-            </Link>
+            </button>
             <button
               onClick={() => scrollToSection('features')}
               className="text-muted-foreground hover:text-primary transition-colors"
@@ -97,15 +107,14 @@ export function Header() {
         {isMobileMenuOpen && (
           <div className="md:hidden mt-4 pt-4 border-t border-border">
             <nav className="flex flex-col space-y-4">
-              <Link 
-                href="/"
+              <button 
+                onClick={handleHomeClick}
                 className="flex items-center space-x-2 text-left text-muted-foreground hover:text-primary transition-colors"
                 data-testid="nav-mobile-home"
-                onClick={() => setIsMobileMenuOpen(false)}
               >
                 <Home size={16} />
                 <span>Home</span>
-              </Link>
+              </button>
               <button
                 onClick={() => scrollToSection('features')}
                 className="text-left text-muted-foreground hover:text-primary transition-colors"
