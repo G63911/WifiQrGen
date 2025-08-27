@@ -217,7 +217,7 @@ export default function Security() {
               <div className="bg-muted/30 p-4 rounded-lg">
                 <h3 className="font-medium mb-2">Report Security Issues</h3>
                 <p className="text-sm text-muted-foreground mb-2">
-                  Email us at <strong>security@wifigenerator.com</strong> with:
+                  Email us at <strong>security@wifitoqrcode.com</strong> with:
                 </p>
                 <ul className="text-sm text-muted-foreground space-y-1">
                   <li>• Detailed description of the vulnerability</li>

@@ -81,8 +81,8 @@ export default function Contact() {
                     <p className="text-muted-foreground mb-3">
                       Questions about using WiFi Generator, troubleshooting, or feature requests.
                     </p>
-                    <a href="mailto:support@wifigenerator.com" className="text-primary hover:text-primary/80">
-                      support@wifigenerator.com
+                    <a href="mailto:support@wifitoqrcode.com" className="text-primary hover:text-primary/80">
+                      support@wifitoqrcode.com
                     </a>
                   </div>
                 </div>
@@ -98,8 +98,8 @@ export default function Contact() {
                     <p className="text-muted-foreground mb-3">
                       Enterprise solutions, partnerships, or custom development requests.
                     </p>
-                    <a href="mailto:business@wifigenerator.com" className="text-primary hover:text-primary/80">
-                      business@wifigenerator.com
+                    <a href="mailto:business@wifitoqrcode.com" className="text-primary hover:text-primary/80">
+                      business@wifitoqrcode.com
                     </a>
                   </div>
                 </div>

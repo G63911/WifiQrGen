@@ -171,8 +171,8 @@ export default function TermsOfService() {
                 If you have questions about these Terms of Service, please contact us:
               </p>
               <div className="space-y-2 text-sm">
-                <p><strong>Email:</strong> legal@wifigenerator.com</p>
-                <p><strong>Support:</strong> support@wifigenerator.com</p>
+                <p><strong>Email:</strong> legal@wifitoqrcode.com</p>
+                <p><strong>Support:</strong> support@wifitoqrcode.com</p>
               </div>
             </Card>
 

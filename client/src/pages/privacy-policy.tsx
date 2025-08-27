@@ -122,8 +122,8 @@ export default function PrivacyPolicy() {
                 If you have questions about this Privacy Policy or our data practices, please contact us:
               </p>
               <div className="space-y-2 text-sm">
-                <p><strong>Email:</strong> privacy@wifigenerator.com</p>
-                <p><strong>Support:</strong> support@wifigenerator.com</p>
+                <p><strong>Email:</strong> privacy@wifitoqrcode.com</p>
+                <p><strong>Support:</strong> support@wifitoqrcode.com</p>
               </div>
             </Card>
 
