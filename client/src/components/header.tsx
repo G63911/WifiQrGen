@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Menu, X, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
+import { trackEvent } from "@/lib/analytics";
 import logoPath from "@assets/20250827_1547_High-Tech WiFi Logo_simple_compose_01k3n7vdvwfygaf8dmcghyv5bk_1756280987233.png";
 
 export function Header() {
@@ -9,6 +10,9 @@ export function Header() {
   const [location, setLocation] = useLocation();
 
   const scrollToSection = (sectionId: string) => {
+    // Track section navigation
+    trackEvent('navigate', 'navigation', sectionId);
+    
     // If not on home page, navigate to home first
     if (location !== '/') {
       setLocation('/', { replace: false });
@@ -30,6 +34,9 @@ export function Header() {
   };
 
   const handleHomeClick = () => {
+    // Track home navigation
+    trackEvent('navigate', 'navigation', 'home');
+    
     // Always navigate to home and scroll to top
     setLocation('/', { replace: false });
     // Scroll to top of page

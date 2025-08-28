@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { QRGenerator } from "@/lib/qr-generator";
 import { WiFiConfig, QRCustomization } from "@/types/wifi-config";
+import { trackEvent } from "@/lib/analytics";
 
 interface QRPreviewProps {
   wifiConfig: WiFiConfig;
@@ -32,6 +33,9 @@ export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewP
       const wifiString = QRGenerator.generateWiFiString(wifiConfig);
       const qrUrl = await QRGenerator.generateQRCode(wifiString, customization, logoDataUrl);
       setQrDataUrl(qrUrl);
+      
+      // Track QR code generation
+      trackEvent('qr_generate', 'engagement', 'wifi_qr_code');
     } catch (error) {
       console.error("Error generating QR code:", error);
       toast({
@@ -50,6 +54,9 @@ export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewP
     const filename = `wifi-qr-${wifiConfig.ssid}-${customization.size}x${customization.size}.${customization.format}`;
     QRGenerator.downloadQRCode(qrDataUrl, filename);
     
+    // Track download event
+    trackEvent('download', 'engagement', 'qr_code_download');
+    
     toast({
       title: "Downloaded",
       description: "QR code downloaded successfully!",
@@ -61,6 +68,10 @@ export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewP
 
     try {
       await QRGenerator.copyQRCodeToClipboard(qrDataUrl);
+      
+      // Track copy event
+      trackEvent('copy', 'engagement', 'qr_code_copy');
+      
       toast({
         title: "Copied",
         description: "QR code copied to clipboard!",
