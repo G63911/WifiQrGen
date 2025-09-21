@@ -5,12 +5,6 @@ import { Link, useLocation } from "wouter";
 import { trackEvent } from "@/lib/analytics";
 import logoPath from "@assets/20250827_1547_High-Tech WiFi Logo_simple_compose_01k3n7vdvwfygaf8dmcghyv5bk_1756280987233.png";
 
-// Declare global AdSense interface
-declare global {
-  interface Window {
-    adsbygoogle: any[];
-  }
-}
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -53,40 +47,13 @@ export function Header() {
     setIsMobileMenuOpen(false);
   };
 
-  // AdSense component for the header ads
-  const HeaderAdSenseAd = ({ slot, commentLabel }: { slot: string; commentLabel: string }) => {
-    useEffect(() => {
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (err) {
-        console.error('AdSense error:', err);
-      }
-    }, []);
-
-    return (
-      <div className="w-full">
-        {/* Google AdSense: {commentLabel} */}
-        <ins className="adsbygoogle"
-             style={{ display: 'block' }}
-             data-ad-client="ca-pub-4583337710878674"
-             data-ad-slot={slot}
-             data-ad-format="horizontal"
-             data-full-width-responsive="true"></ins>
-      </div>
-    );
-  };
 
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
       <div className="container mx-auto px-4 py-4">
-        {/* Three-column flexbox layout for desktop, stacked for mobile */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        {/* Center layout for clean header without ads */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-center gap-4">
           
-          {/* Desktop: Left Ad | Mobile: Hidden (will show below logo) */}
-          <div className="hidden lg:block lg:flex-1 lg:max-w-xs">
-            {/* header_left */}
-            <HeaderAdSenseAd slot="4567149865" commentLabel="header_left" />
-          </div>
 
           {/* Center: Logo and Navigation */}
           <div className="flex items-center justify-between lg:flex-col lg:justify-center lg:flex-none">
@@ -152,20 +119,8 @@ export function Header() {
             </Button>
           </div>
 
-          {/* Desktop: Right Ad | Mobile: Hidden (will show below logo) */}
-          <div className="hidden lg:block lg:flex-1 lg:max-w-xs">
-            {/* header_right */}
-            <HeaderAdSenseAd slot="3812471393" commentLabel="header_right" />
-          </div>
         </div>
 
-        {/* Mobile: Ads below logo */}
-        <div className="lg:hidden mt-4 space-y-4">
-          {/* header_left */}
-          <HeaderAdSenseAd slot="4567149865" commentLabel="header_left" />
-          {/* header_right */}
-          <HeaderAdSenseAd slot="3812471393" commentLabel="header_right" />
-        </div>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
