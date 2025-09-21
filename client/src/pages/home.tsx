@@ -44,11 +44,6 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground circuit-pattern">
       <Header />
 
-      {/* header_ad */}
-      <div className="container mx-auto px-4 pt-4">
-        <AdSenseAd slot="4567149865" adName="Header Ad" className="mb-4" />
-      </div>
-
       <main className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <section className="text-center py-12 mb-12">
