@@ -5,6 +5,7 @@ import { QRPreview } from "@/components/qr-preview";
 import { CustomizationPanel } from "@/components/customization-panel";
 import { FeaturesSection } from "@/components/features-section";
 import { Footer } from "@/components/footer";
+import { AdSenseAd } from "@/components/adsense-ad";
 import { WiFiConfig, QRCustomization } from "@/types/wifi-config";
 
 export default function Home() {
@@ -42,6 +43,11 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground circuit-pattern">
       <Header />
+
+      {/* header_ad */}
+      <div className="container mx-auto px-4 pt-4">
+        <AdSenseAd slot="4567149865" adName="Header Ad" className="mb-4" />
+      </div>
 
       <main className="container mx-auto px-4 py-8">
         {/* Hero Section */}
@@ -84,6 +90,8 @@ export default function Home() {
               onConfigChange={handleWifiConfigChange}
               initialConfig={wifiConfig}
             />
+            {/* form_ad */}
+            <AdSenseAd slot="3254068192" adName="Form Ad" className="mt-6" />
           </div>
           <div>
             <QRPreview
@@ -91,6 +99,8 @@ export default function Home() {
               customization={customization}
               logoDataUrl={logoDataUrl}
             />
+            {/* result_ad */}
+            <AdSenseAd slot="1940986522" adName="Result Ad" className="mt-6" />
           </div>
         </div>
 
