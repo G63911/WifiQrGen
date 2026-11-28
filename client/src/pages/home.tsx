@@ -1,3 +1,4 @@
+import {ToolLinks, LanguageGuide} from "@/components/toolkit";
 import { WifiSign } from "@/components/wifi-sign";
 import { useState } from "react";
 import { Header } from "@/components/header";
@@ -8,7 +9,7 @@ import { FeaturesSection } from "@/components/features-section";
 import { Footer } from "@/components/footer";
 import { WiFiConfig, QRCustomization } from "@/types/wifi-config";
 
-export default function Home() {
+export default function Home({signMode="", title, description}: {signMode?:string;title?:string;description?:string} = {}) {
   const [wifiConfig, setWifiConfig] = useState<WiFiConfig>({
     ssid: "",
     password: "",
@@ -46,15 +47,15 @@ export default function Home() {
 
       <main className="container mx-auto px-4 py-8">
         {/* Hero Section */}
-        <section className="text-center py-12 mb-12">
+        <section className="text-center py-6 mb-6">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent animate-float">
-              Free WiFi QR Code Generator
+            <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent ">
+              {title || "Free WiFi QR Code Generator"}
             </h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Create secure, customizable QR codes for instant WiFi sharing. Make printable WiFi signs for your home or business.
+              {description || "Create a WiFi QR code, customize it and print a sign in seconds. Free, no signup or watermark."}
             </p>
-            <a href="#wifi-sign" className="inline-block mb-6 text-primary underline underline-offset-4">Explore 12 free printable WiFi sign templates</a>
+            <a href="#wifi-sign" className="inline-block mb-6 text-primary underline underline-offset-4">Explore 30 printable WiFi sign designs</a>
             <div className="flex flex-wrap justify-center gap-4">
               <div className="flex items-center space-x-2 text-primary">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -99,9 +100,11 @@ export default function Home() {
           onLogoChange={handleLogoChange}
         />
 
-        <WifiSign wifiConfig={wifiConfig} customization={customization} logoDataUrl={logoDataUrl} />
+        <WifiSign initialMode={signMode} wifiConfig={wifiConfig} customization={customization} logoDataUrl={logoDataUrl} />
 
         {/* Features Section */}
+        <ToolLinks />
+        <LanguageGuide />
         <FeaturesSection />
 
         {/* How It Works */}

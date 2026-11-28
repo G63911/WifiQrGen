@@ -6,6 +6,8 @@ import { trackEvent } from "@/lib/analytics";
 import logoPath from "@assets/20250827_1547_High-Tech WiFi Logo_simple_compose_01k3n7vdvwfygaf8dmcghyv5bk_1756280987233.png";
 
 export function Header() {
+  const [dark,setDark]=useState(()=>document.documentElement.classList.contains("dark"));
+  const toggleTheme=()=>{const next=!dark;setDark(next);document.documentElement.classList.toggle("dark",next);try{localStorage.setItem("wifi-theme",next?"dark":"light")}catch{}};
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location, setLocation] = useLocation();
 
@@ -67,7 +69,7 @@ export function Header() {
             </div>
           </button>
 
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center space-x-6"><a href="/wifi-qr-code-scanner" className="text-primary">Scanner</a><a href="/wifi-sign-generator" className="text-primary">Print signs</a>
             <button 
               onClick={handleHomeClick}
               className="flex items-center space-x-1 text-muted-foreground hover:text-primary transition-colors"
@@ -99,6 +101,7 @@ export function Header() {
             </button>
           </nav>
 
+          <button type="button" onClick={toggleTheme} className="border rounded-lg px-2 py-1 text-sm" aria-label="Toggle color theme">{dark?"Light":"Dark"}</button>
           <Button
             variant="ghost"
             size="icon"
