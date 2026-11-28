@@ -3,7 +3,6 @@ import { Menu, X, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
 import { trackEvent } from "@/lib/analytics";
-import logoPath from "@assets/20250827_1547_High-Tech WiFi Logo_simple_compose_01k3n7vdvwfygaf8dmcghyv5bk_1756280987233.png";
 
 export function Header() {
   const [dark,setDark]=useState(()=>document.documentElement.classList.contains("dark"));
@@ -51,25 +50,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
       <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <button onClick={handleHomeClick} className="flex items-center space-x-3 hover:opacity-80 transition-opacity" data-testid="link-home">
-            <div className="w-12 h-12 relative">
-              <img
-                src={logoPath}
-                alt="WiFi Generator Logo"
-                className="w-full h-full object-contain tech-glow"
-                data-testid="header-logo"
-              />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                WiFi Generator
-              </h1>
-              <p className="text-sm text-muted-foreground">Secure QR Code Creation</p>
-            </div>
+        <div className="flex items-center justify-between gap-3">
+          <button onClick={handleHomeClick} className="min-w-0 shrink flex items-center hover:opacity-80 transition-opacity" data-testid="link-home" aria-label="WiFiToQRCode home">
+            <img src="/brand-logo.png" alt="WiFiToQRCode" width="1000" height="188" className="block w-[180px] sm:w-[220px] xl:w-[240px] max-w-full h-auto dark:bg-white dark:rounded-md dark:p-1" data-testid="header-logo" />
           </button>
 
-          <nav className="hidden md:flex items-center space-x-6"><a href="/wifi-qr-code-scanner" className="text-primary">Scanner</a><a href="/wifi-sign-generator" className="text-primary">Print signs</a>
+          <nav className="hidden xl:flex items-center space-x-6"><a href="/wifi-qr-code-scanner" className="text-primary">Scanner</a><a href="/wifi-sign-generator" className="text-primary">Print signs</a>
             <button 
               onClick={handleHomeClick}
               className="flex items-center space-x-1 text-muted-foreground hover:text-primary transition-colors"
@@ -101,11 +87,11 @@ export function Header() {
             </button>
           </nav>
 
-          <button type="button" onClick={toggleTheme} className="border rounded-lg px-2 py-1 text-sm" aria-label="Toggle color theme">{dark?"Light":"Dark"}</button>
+          <button type="button" onClick={toggleTheme} className="shrink-0 border rounded-lg px-2 py-1 text-sm" aria-label="Toggle color theme">{dark?"Light":"Dark"}</button>
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="xl:hidden shrink-0"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
@@ -115,8 +101,10 @@ export function Header() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pt-4 border-t border-border">
+          <div className="xl:hidden mt-4 pt-4 border-t border-border">
             <nav className="flex flex-col space-y-4">
+              <a href="/wifi-qr-code-scanner" className="text-primary">Scanner</a>
+              <a href="/wifi-sign-generator" className="text-primary">Print signs</a>
               <button 
                 onClick={handleHomeClick}
                 className="flex items-center space-x-2 text-left text-muted-foreground hover:text-primary transition-colors"
