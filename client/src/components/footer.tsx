@@ -1,5 +1,4 @@
 import { Twitter, Github, Linkedin, Heart } from "lucide-react";
-import logoPath from "@assets/20250827_1547_High-Tech WiFi Logo_simple_compose_01k3n7vdvwfygaf8dmcghyv5bk_1756280987233.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,17 +8,9 @@ export function Footer() {
       <div className="container mx-auto px-4 py-12">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="col-span-2">
-            <div className="flex items-center space-x-3 mb-4">
-              <div className="w-8 h-8">
-                <img
-                  src={logoPath}
-                  alt="WiFi Generator Logo"
-                  className="w-full h-full object-contain"
-                  data-testid="footer-logo"
-                />
-              </div>
-              <span className="text-lg font-bold">WiFi Generator</span>
-            </div>
+            <a href="/" className="inline-block mb-4" aria-label="WiFiToQRCode home">
+              <span className="block min-w-0 w-[220px] max-w-full"><img src="/brand-logo.png" alt="WiFiToQRCode" width="1000" height="188" className="brand-logo-light w-full h-auto" data-testid="footer-logo" /><img src="/brand-logo-dark.png" alt="WiFiToQRCode" width="1000" height="188" className="brand-logo-dark w-full h-auto" /></span>
+            </a>
             <p className="text-muted-foreground mb-4 max-w-md">
               Create secure, customizable WiFi QR codes with our advanced generator. Professional results, privacy-focused design.
             </p>
@@ -103,7 +94,7 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm" data-testid="text-copyright">
-            &copy; {currentYear} WiFi Generator. All rights reserved.
+            &copy; {currentYear} WiFiToQRCode. All rights reserved.
           </p>
           <p className="text-muted-foreground text-sm mt-4 md:mt-0 flex items-center">
             Made with <Heart className="text-red-400 mx-1 h-4 w-4" /> for secure connectivity

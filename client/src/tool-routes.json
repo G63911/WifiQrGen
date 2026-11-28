@@ -1,0 +1,62 @@
+[
+  [
+    "wifi-sign-generator",
+    "Printable WiFi Sign Maker",
+    "Design a guest WiFi sign with a custom heading, logo and print size."
+  ],
+  [
+    "restaurant-wifi-qr-code",
+    "Restaurant WiFi Sign Maker",
+    "Create a table tent for your guest network. Keep your payment and staff networks separate."
+  ],
+  [
+    "airbnb-wifi-qr-code",
+    "Airbnb WiFi Sign Maker",
+    "Print a welcome card for guests and place it near the entrance or router."
+  ],
+  [
+    "hotel-wifi-qr-code",
+    "Hotel WiFi Sign Maker",
+    "Make a reception or room sign with clear connection instructions."
+  ],
+  [
+    "wifi-sticker-maker",
+    "WiFi Sticker Maker",
+    "Print several guest network labels on one sheet; check label dimensions before printing."
+  ],
+  [
+    "wifi-qr-code-scanner",
+    "WiFi QR Code Scanner",
+    "Read a QR image locally and check its WiFi payload before sharing."
+  ],
+  [
+    "wifi-qr-code-checker",
+    "QR Code Scanability Checker",
+    "Test whether an uploaded QR image can be decoded on your device."
+  ],
+  [
+    "bulk-wifi-qr-generator",
+    "Bulk WiFi QR Generator",
+    "Generate QR codes for multiple networks locally and download each image."
+  ],
+  [
+    "wifi-password-generator",
+    "WiFi Password Generator",
+    "Create a random password using your browser’s cryptographic random generator."
+  ],
+  [
+    "wifi-qr-code-iphone",
+    "WiFi QR Code for iPhone",
+    "Use the Camera app to scan a WiFi code and confirm the network prompt."
+  ],
+  [
+    "wifi-qr-code-android",
+    "WiFi QR Code for Android",
+    "Use Camera or the WiFi settings scanner when supported by your Android device."
+  ],
+  [
+    "printable-wifi-sign",
+    "Free Printable WiFi Sign",
+    "Choose a layout and paper size, then print or save as PDF."
+  ]
+]

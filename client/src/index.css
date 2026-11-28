@@ -163,3 +163,17 @@
     animation: circuit-flow 3s linear infinite;
   }
 }
+/* V3: clean accessible day theme, optional dark theme */
+:root:not(.dark) {
+ --background:#f6f8fc; --foreground:#17243a; --card:#fff; --card-foreground:#17243a;
+ --popover:#fff; --popover-foreground:#17243a; --primary:#1657c9; --primary-foreground:#fff;
+ --secondary:#1649a5; --secondary-foreground:#fff; --accent:#e3edff; --accent-foreground:#17396d;
+ --muted:#e9eef6; --muted-foreground:#52637b; --border:#d6e0ec; --input:#e7edf6; --ring:#1657c9;
+}
+.circuit-pattern{background-image:none}.glow-border{background:var(--card);border:1px solid var(--border);box-shadow:0 6px 25px #132e5010}.glow-border::before{display:none}.tech-input,.tech-input:focus{background:var(--card);border-color:var(--border);color:var(--foreground)}.tech-button{background:var(--primary);color:var(--primary-foreground)}.tech-glow,.animate-float{animation:none}.qr-preview{background:#f3f6fa;border:1px dashed #a7b7cc;min-height:200px}.dark .qr-preview{background:#e2e8f0;color:#17243a}main{max-width:1180px}button:focus-visible,a:focus-visible{outline:2px solid var(--ring);outline-offset:3px}canvas{height:auto}.bg-gradient-to-r.bg-clip-text{background:none;color:var(--primary)}
+
+/* Theme-aware transparent brand assets. */
+.brand-logo-light { display: block; }
+.brand-logo-dark { display: none; }
+.dark .brand-logo-light { display: none; }
+.dark .brand-logo-dark { display: block; }
