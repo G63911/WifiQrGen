@@ -1,3 +1,4 @@
+import { WifiSign } from "@/components/wifi-sign";
 import { useState } from "react";
 import { Header } from "@/components/header";
 import { WiFiConfigForm } from "@/components/wifi-config-form";
@@ -48,11 +49,12 @@ export default function Home() {
         <section className="text-center py-12 mb-12">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent animate-float">
-              Generate WiFi QR Codes
+              Free WiFi QR Code Generator
             </h2>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Create secure, customizable QR codes for instant WiFi sharing. High-tech design meets practical functionality.
+              Create secure, customizable QR codes for instant WiFi sharing. Make printable WiFi signs for your home or business.
             </p>
+            <a href="#wifi-sign" className="inline-block mb-6 text-primary underline underline-offset-4">Explore 12 free printable WiFi sign templates</a>
             <div className="flex flex-wrap justify-center gap-4">
               <div className="flex items-center space-x-2 text-primary">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -96,6 +98,8 @@ export default function Home() {
           onCustomizationChange={handleCustomizationChange}
           onLogoChange={handleLogoChange}
         />
+
+        <WifiSign wifiConfig={wifiConfig} customization={customization} logoDataUrl={logoDataUrl} />
 
         {/* Features Section */}
         <FeaturesSection />

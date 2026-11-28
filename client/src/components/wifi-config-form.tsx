@@ -40,9 +40,7 @@ export function WiFiConfigForm({ onConfigChange, initialConfig }: WiFiConfigForm
   // Trigger config change whenever form values change
   React.useEffect(() => {
     const subscription = form.watch((value) => {
-      if (value.ssid) {
-        onConfigChange(value as WiFiConfig);
-      }
+      onConfigChange(value as WiFiConfig);
     });
     return () => subscription.unsubscribe();
   }, [form, onConfigChange]);

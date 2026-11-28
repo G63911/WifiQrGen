@@ -15,7 +15,7 @@ interface QRPreviewProps {
 export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [isGenerating, setIsGenerating] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const requestId = useRef(0);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -23,8 +23,10 @@ export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewP
   }, [wifiConfig, customization, logoDataUrl]);
 
   const generateQRCode = async () => {
+    const id = ++requestId.current;
+    setQrDataUrl("");
     if (!wifiConfig.ssid) {
-      setQrDataUrl("");
+      setIsGenerating(false);
       return;
     }
 
@@ -32,11 +34,13 @@ export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewP
     try {
       const wifiString = QRGenerator.generateWiFiString(wifiConfig);
       const qrUrl = await QRGenerator.generateQRCode(wifiString, customization, logoDataUrl);
+      if (id !== requestId.current) return;
       setQrDataUrl(qrUrl);
       
       // Track QR code generation
       trackEvent('qr_generate', 'engagement', 'wifi_qr_code');
     } catch (error) {
+      if (id !== requestId.current) return;
       console.error("Error generating QR code:", error);
       toast({
         title: "Error",
@@ -44,7 +48,7 @@ export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewP
         variant: "destructive",
       });
     } finally {
-      setIsGenerating(false);
+      if (id === requestId.current) setIsGenerating(false);
     }
   };
 
@@ -90,14 +94,14 @@ export function QRPreview({ wifiConfig, customization, logoDataUrl }: QRPreviewP
     
     const newWindow = window.open("", "_blank");
     if (newWindow) {
-      newWindow.document.write(`
-        <html>
-          <head><title>WiFi QR Code - ${wifiConfig.ssid}</title></head>
-          <body style="margin:0;padding:20px;background:#000;display:flex;justify-content:center;align-items:center;min-height:100vh;">
-            <img src="${qrDataUrl}" style="max-width:100%;max-height:100%;border-radius:10px;" alt="WiFi QR Code" />
-          </body>
-        </html>
-      `);
+      newWindow.opener = null;
+      newWindow.document.title = `WiFi QR Code - ${wifiConfig.ssid}`;
+      newWindow.document.body.style.cssText = 'margin:0;padding:20px;background:#000;display:flex;justify-content:center;align-items:center;min-height:90vh;';
+      const img = newWindow.document.createElement('img');
+      img.src = qrDataUrl;
+      img.alt = 'WiFi QR Code';
+      img.style.cssText = 'max-width:100%;max-height:90vh;border-radius:10px';
+      newWindow.document.body.appendChild(img);
     }
   };
 
