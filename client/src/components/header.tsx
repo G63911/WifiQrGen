@@ -52,7 +52,7 @@ export function Header() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between gap-3">
           <button onClick={handleHomeClick} className="min-w-0 shrink flex items-center hover:opacity-80 transition-opacity" data-testid="link-home" aria-label="WiFiToQRCode home">
-            <img src="/brand-logo.png" alt="WiFiToQRCode" width="1000" height="188" className="block w-[180px] sm:w-[220px] xl:w-[240px] max-w-full h-auto dark:bg-white dark:rounded-md dark:p-1" data-testid="header-logo" />
+            <span className="block min-w-0 w-[180px] sm:w-[220px] xl:w-[240px] max-w-full"><img src="/brand-logo.png" alt="WiFiToQRCode" width="1000" height="188" className="brand-logo-light w-full h-auto" data-testid="header-logo" /><img src="/brand-logo-dark.png" alt="WiFiToQRCode" width="1000" height="188" className="brand-logo-dark w-full h-auto" /></span>
           </button>
 
           <nav className="hidden xl:flex items-center space-x-6"><a href="/wifi-qr-code-scanner" className="text-primary">Scanner</a><a href="/wifi-sign-generator" className="text-primary">Print signs</a>

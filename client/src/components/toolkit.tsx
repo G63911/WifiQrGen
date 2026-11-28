@@ -17,11 +17,21 @@ export const tools = [
 ['printable-wifi-sign','Free Printable WiFi Sign','Choose a layout and paper size, then print or save as PDF.'],
 ] as const;
 const guides = [
-['繁體中文','輸入 Wi-Fi 網絡名稱及密碼，生成 QR Code。下載或列印後，用手機相機掃描並確認連接。建議使用訪客網絡。'],
-['日本語','Wi-Fi のネットワーク名とパスワードを入力し、QR コードを作成します。印刷または保存して、スマートフォンのカメラで読み取ってください。ゲスト用ネットワークを推奨します。'],
-['Español','Introduce el nombre y la contraseña de la red Wi-Fi. Genera el código QR, descárgalo o imprímelo y escanéalo con la cámara del teléfono. Usa una red de invitados.'],
-['Français','Saisissez le nom et le mot de passe du réseau Wi-Fi. Générez le QR code, imprimez-le ou téléchargez-le, puis scannez-le avec votre téléphone. Préférez un réseau invité.']];
-export function LanguageGuide(){const [lang,setLang]=useState(0);return <section className="glow-border rounded-xl p-5 my-8"><h2 className="font-bold text-xl mb-3">Quick guide in your language</h2><div className="flex flex-wrap gap-2">{guides.map(([label],i)=><button key={label} aria-pressed={lang===i} className="border rounded-lg px-3 py-2" onClick={()=>setLang(i)}>{label}</button>)}</div><p className="mt-4" lang={['zh-Hant','ja','es','fr'][lang]}>{guides[lang][1]}</p></section>}
+['en','English','Enter your WiFi network name and password. Customize your QR code, download or print it, then scan it with your phone and confirm the connection. A guest network is recommended.'],
+['zh-Hant','繁體中文','輸入 Wi-Fi 網絡名稱及密碼，自訂 QR Code，下載或列印後即可使用手機掃描並確認連接。建議使用訪客網絡。'],
+['ja','日本語','Wi-Fi のネットワーク名とパスワードを入力し、QR コードを作成します。印刷または保存して、スマートフォンのカメラで読み取り、接続を確認してください。ゲスト用ネットワークを推奨します。'],
+['es','Español','Introduce el nombre y la contraseña de la red Wi-Fi. Personaliza el código QR, descárgalo o imprímelo y escanéalo con tu teléfono. Confirma la conexión. Usa una red de invitados.'],
+['fr','Français','Saisissez le nom et le mot de passe du réseau Wi-Fi. Personnalisez le QR code, imprimez-le ou téléchargez-le, puis scannez-le avec votre téléphone et confirmez la connexion. Préférez un réseau invité.'],
+['zh-Hans','简体中文','输入 Wi-Fi 网络名称及密码，自定义二维码，下载或打印后使用手机扫描并确认连接。建议使用访客网络。'],
+['de','Deutsch','Geben Sie Ihren WLAN-Namen und Ihr Passwort ein. Passen Sie den QR-Code an, laden Sie ihn herunter oder drucken Sie ihn aus. Scannen Sie ihn mit Ihrem Smartphone und bestätigen Sie die Verbindung. Nutzen Sie möglichst ein Gastnetzwerk.'],
+['ko','한국어','Wi-Fi 이름과 비밀번호를 입력하고 QR 코드를 꾸민 뒤 다운로드하거나 인쇄하세요. 스마트폰으로 스캔하고 연결을 확인하세요. 게스트 네트워크를 권장합니다.'],
+] as const;
+export function LanguageGuide(){
+  const [lang,setLang]=useState<string>(()=>{try{const saved=localStorage.getItem('wifi-guide-language');return guides.some(([code])=>code===saved)?saved!:'en';}catch{return 'en';}});
+  const selected=guides.find(([code])=>code===lang) ?? guides[0];
+  const choose=(code:string)=>{setLang(code);try{localStorage.setItem('wifi-guide-language',code);}catch{}};
+  return <section className="glow-border rounded-xl p-5 my-8"><h2 className="font-bold text-xl mb-3">Quick Guide – Choose Your Language</h2><div className="flex flex-wrap gap-2" role="group" aria-label="Guide language">{guides.map(([code,label])=><button type="button" key={code} lang={code} aria-pressed={lang===code} className={`border rounded-lg px-3 py-2 text-sm font-medium transition-colors ${lang===code?'bg-primary text-primary-foreground border-primary':'hover:border-primary'}`} onClick={()=>choose(code)}>{label}</button>)}</div><p className="mt-4" lang={selected[0]} aria-live="polite">{selected[2]}</p></section>;
+}
 export function ToolLinks(){return <section className="my-10"><h2 className="text-2xl font-bold mb-4">More free WiFi tools</h2><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{tools.map(([path,title,desc])=><a key={path} href={'/'+path} className="glow-border rounded-xl p-4 hover:border-primary"><h3 className="font-semibold text-primary">{title} →</h3><p className="text-sm text-muted-foreground mt-2">{desc}</p></a>)}</div></section>}
 const defaults:QRCustomization={foregroundColor:'#000000',backgroundColor:'#ffffff',size:512,logoSize:15,errorCorrection:'M',margin:4,format:'png'};
 type Detector = new(options:{formats:string[]})=>{detect(image:ImageBitmap):Promise<{rawValue:string}[]>};

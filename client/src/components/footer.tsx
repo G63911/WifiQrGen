@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-8">
           <div className="col-span-2">
             <a href="/" className="inline-block mb-4" aria-label="WiFiToQRCode home">
-              <img src="/brand-logo.png" alt="WiFiToQRCode" width="1000" height="188" className="w-[220px] max-w-full h-auto dark:bg-white dark:rounded-md dark:p-1" data-testid="footer-logo" />
+              <span className="block min-w-0 w-[220px] max-w-full"><img src="/brand-logo.png" alt="WiFiToQRCode" width="1000" height="188" className="brand-logo-light w-full h-auto" data-testid="footer-logo" /><img src="/brand-logo-dark.png" alt="WiFiToQRCode" width="1000" height="188" className="brand-logo-dark w-full h-auto" /></span>
             </a>
             <p className="text-muted-foreground mb-4 max-w-md">
               Create secure, customizable WiFi QR codes with our advanced generator. Professional results, privacy-focused design.
